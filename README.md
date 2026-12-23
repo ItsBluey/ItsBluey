@@ -12,7 +12,7 @@
 
 <h3 align="center"><a href="#bluey"><picture><source media="(prefers-color-scheme: light)" srcset="assets/h-contrib-light.svg"><img src="assets/h-contrib-dark.svg" width="100%" alt="Contributions"></picture></a></h3>
 
-<p align="center"><a href="https://github.com/ItsBluey?tab=repositories&amp;type=private"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/snake-light.svg"><img src="https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/snake.svg" width="100%" alt="A snake eating the squares of my contribution graph"></picture></a></p>
+<p align="center"><a href="https://github.com/ItsBluey?tab=repositories&amp;type=private"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/snake-light.svg"><img src="https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/snake.svg" width="100%" alt="A snake moving around my contribution graph"></picture></a></p>
 
 <p align="center"><a href="#bluey"><picture><source media="(prefers-color-scheme: light)" srcset="assets/line-light.svg"><img src="assets/line-dark.svg" width="100%" alt=""></picture></a></p>
 
