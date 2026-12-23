@@ -67,15 +67,14 @@ const NUMS = JSON.parse(fs.readFileSync("data/numbers.json", "utf8"));
 save("line", '<svg xmlns="http://www.w3.org/2000/svg" width="788" height="3" viewBox="0 0 788 3"><path d="M0 1.5H788" stroke="#21262d"/></svg>'); // divider between sections
 
 const h = (n, alt) => `<h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/h-${n}-light.svg"><img src="assets/h-${n}-dark.svg" width="100%" alt="${alt}"></picture></h3>`;
-const img = (n, alt) => n === "banner" ? `<p align="center"><img src="assets/banner.svg" width="100%" alt="${alt}"></p>` : `<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/${n}-light.svg"><img src="assets/${n}-dark.svg" width="100%" alt="${alt}"></picture></p>`;
+const img = (n, alt) => n === "banner" ? `<p align="center"><picture><img src="assets/banner.svg" width="100%" alt="${alt}"></picture></p>` : `<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/${n}-light.svg"><img src="assets/${n}-dark.svg" width="100%" alt="${alt}"></picture></p>`;
 const graph = "https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/contributions-dark.svg"; // drawn daily by contributions.mjs
-let md = [img("banner", "Bluey"), img("intro", ABOUT.join(" ") + " " + MAKE.map(m => m[0] + ": " + m[1].join(" ")).join(". ")),
+const md = [img("banner", "Bluey"), img("intro", ABOUT.join(" ") + " " + MAKE.map(m => m[0] + ": " + m[1].join(" ")).join(". ")),
   img("line", ""), h("stats", "My numbers"), img("stats", NUMS.map(n => n[0] + " " + n[1]).join(", ") + ". Languages: " + LANGS.map(l => l.join(" ") + "%").join(", ")),
   img("line", ""), h("contrib", "Contributions"), `<p align="center"><a href="https://github.com/ItsBluey?tab=repositories&amp;type=private"><picture><source media="(prefers-color-scheme: light)" srcset="${graph.replace("-dark", "-light")}"><img src="${graph}" width="100%" alt="My contributions in the last 12 months"></picture></a></p>`,
   img("line", ""), `<p align="center">With 💙 from New Zealand</p>`].join("\n\n") + "\n";
-// GitHub opens a picture when it is clicked, unless it is inside a link. This link goes nowhere, so a click stays on the page.
-// The graph has its own link: I see my private repos there, visitors see that nothing matches.
-md = md.replace(/(?<!private">)<picture>.*?<\/picture>|<img src="assets\/banner\.svg"[^>]*>/g, m => `<a href="#bluey">${m}</a>`);
+// GitHub turns a plain <img> into a link to the picture, but not one inside <picture>. So every picture here is in a <picture>.
+// Only the graph has a link: I see my private repos there, visitors see that nothing matches.
 fs.writeFileSync("README.md", md);
 
 if (process.env.CI) process.exit(0); // the rest is only the preview on my PC
