@@ -68,20 +68,17 @@ save("line", '<svg xmlns="http://www.w3.org/2000/svg" width="788" height="3" vie
 
 const h = (n, alt) => `<h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/h-${n}-light.svg"><img src="assets/h-${n}-dark.svg" width="100%" alt="${alt}"></picture></h3>`;
 const img = (n, alt) => n === "banner" ? `<p align="center"><img src="assets/banner.svg" width="100%" alt="${alt}"></p>` : `<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/${n}-light.svg"><img src="assets/${n}-dark.svg" width="100%" alt="${alt}"></picture></p>`;
-const snake = "https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/snake.svg";
+const graph = "https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/contributions-dark.svg"; // drawn daily by contributions.mjs
 let md = [img("banner", "Bluey"), img("intro", ABOUT.join(" ") + " " + MAKE.map(m => m[0] + ": " + m[1].join(" ")).join(". ")),
   img("line", ""), h("stats", "My numbers"), img("stats", NUMS.map(n => n[0] + " " + n[1]).join(", ") + ". Languages: " + LANGS.map(l => l.join(" ") + "%").join(", ")),
-  img("line", ""), h("contrib", "Contributions"), `<p align="center"><a href="https://github.com/ItsBluey?tab=repositories&amp;type=private"><picture><source media="(prefers-color-scheme: light)" srcset="${snake.replace(".svg", "-light.svg")}"><img src="${snake}" width="100%" alt="A snake moving around my contribution graph"></picture></a></p>`,
+  img("line", ""), h("contrib", "Contributions"), `<p align="center"><a href="https://github.com/ItsBluey?tab=repositories&amp;type=private"><picture><source media="(prefers-color-scheme: light)" srcset="${graph.replace("-dark", "-light")}"><img src="${graph}" width="100%" alt="My contributions in the last 12 months"></picture></a></p>`,
   img("line", ""), `<p align="center">With 💙 from New Zealand</p>`].join("\n\n") + "\n";
 // GitHub opens a picture when it is clicked, unless it is inside a link. This link goes nowhere, so a click stays on the page.
-// The snake has its own link: I see my private repos there, visitors see that nothing matches.
+// The graph has its own link: I see my private repos there, visitors see that nothing matches.
 md = md.replace(/(?<!private">)<picture>.*?<\/picture>|<img src="assets\/banner\.svg"[^>]*>/g, m => `<a href="#bluey">${m}</a>`);
 fs.writeFileSync("README.md", md);
 
 if (process.env.CI) process.exit(0); // the rest is only the preview on my PC
-let ex = await (await fetch("https://raw.githubusercontent.com/Platane/snk/output/github-contribution-grid-snake-dark.svg")).text();
-const m = { cs: "#5cc8ff", ce: "#0b1a2b", c0: "#0b1a2b", c1: "#16293f", c2: "#134a78", c3: "#1f7fc4", c4: "#5cc8ff" };
-ex = ex.replace(/--(cs|ce|c[0-4]):[^;}]+/g, (_, k) => `--${k}:${m[k]}`);
-ex = ex.replace(/<svg [^>]*>/, `<svg viewBox="0 -18 848 132" width="848" height="132" xmlns="http://www.w3.org/2000/svg">`).replace("</style>", ".u{display:none}</style>").replace(/;animation-name:c[0-9a-z]+/g, "").replace(/(\d+)ms/g, (_, n) => Math.round(n * 1.8) + "ms");
-fs.writeFileSync("preview.html", `<!doctype html><meta charset="utf-8"><title>GitHub profile draft</title><style>body{margin:0;background:#0d1117;color:#f0f6fc;font:16px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}main{max-width:848px;margin:24px auto;border:1px solid #3d444d;border-radius:6px;padding:24px}img{max-width:100%}p{margin:0 0 16px}h3{margin:24px 0 12px}small{color:#9198a1}</style><main><small>ItsBluey / README.md</small><br><br>${md.replace(/<source[^>]*>/g, "").replace(snake, "data:image/svg+xml;base64," + Buffer.from(ex).toString("base64"))}<script>let v;setInterval(()=>{const s=document.createElement("script");s.src="data/version.js?"+Date.now();s.onload=()=>{s.remove();if(v&&v!==window.V)location.reload();v=window.V};document.head.append(s)},1500)</script><p align="center"><small>Draft note: this snake is an example. Yours will use your own commits.</small></p></main>`);
+const ex = fs.readFileSync("out/contributions-dark.svg"); // made by: node contributions.mjs
+fs.writeFileSync("preview.html", `<!doctype html><meta charset="utf-8"><title>GitHub profile draft</title><style>body{margin:0;background:#0d1117;color:#f0f6fc;font:16px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}main{max-width:848px;margin:24px auto;border:1px solid #3d444d;border-radius:6px;padding:24px}img{max-width:100%}p{margin:0 0 16px}h3{margin:24px 0 12px}small{color:#9198a1}</style><main><small>ItsBluey / README.md</small><br><br>${md.replace(/<source[^>]*>/g, "").replace(graph, "data:image/svg+xml;base64," + ex.toString("base64"))}<script>let v;setInterval(()=>{const s=document.createElement("script");s.src="data/version.js?"+Date.now();s.onload=()=>{s.remove();if(v&&v!==window.V)location.reload();v=window.V};document.head.append(s)},1500)</script></main>`);
 fs.writeFileSync("data/version.js", `window.V=${Date.now()}`);

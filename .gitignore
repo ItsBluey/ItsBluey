@@ -3,3 +3,4 @@ old-chrome-banner/
 data/commits.json
 data/version.js
 *.bak
+out/
