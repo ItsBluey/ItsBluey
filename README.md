@@ -1,4 +1,4 @@
-<p align="center"><picture><img src="assets/banner.svg" width="100%" alt="Bluey"></picture></p>
+<p align="center"><a href="https://github.com/ItsBluey"><picture><img src="assets/banner.svg" width="100%" alt="Bluey"></picture></a></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/intro-light.svg"><img src="assets/intro-dark.svg" width="100%" alt="I like adding missing features to the apps I use every day, and building random bots and mini programs with AI. App mods: Tweaks and extras for the apps and websites I use. Bots: They live on a Raspberry Pi 5 and have their own dashboards. Mini programs: Random little tools I build with AI when I want one"></picture></p>
 
