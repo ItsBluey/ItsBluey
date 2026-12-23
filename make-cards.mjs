@@ -42,7 +42,7 @@ heading("stats", "MY NUMBERS"); heading("contrib", "CONTRIBUTIONS");
   b += '<path d="M0 90H788" stroke="#21262d"/>';
   MAKE.forEach(([n, lines, icon], k) => { const x = k * 272; icon.forEach((row, r) => [...row].forEach((v, c) => { if (v !== ".") b += sq(x + c * 5, 112 + r * 5, 4, v === "o" ? "#a5d6ff" : ["#58a6ff", "#58a6ff", "#388bfd", "#388bfd", "#1f6feb", "#1f6feb", "#1554c0", "#1554c0"][r], v === "o" ? ` class="t" style="animation-delay:-${((c * .3 + k * .7) % 2.4).toFixed(1)}s"` : ""); }));
     b += `<text x="${x}" y="178" font-size="16" font-weight="600" fill="#f0f6fc">${esc(n)}</text>` + lines.map((s, i) => `<text x="${x}" y="${200 + i * 19}" font-size="13" fill="#8b949e">${esc(s)}</text>`).join(""); });
-  save("about", svg(788, 228, "About me", b)); }
+  save("intro", svg(788, 228, "About me", b)); }
 
 // Logos for the languages list. A language without a logo gets a tile with its first letters, and Other gets a plus.
 const icons = await Promise.all(LANGS.map(async ([n], k) => { const plain = `<rect width="256" height="256" rx="60" fill="#242938"/><text x="128" y="160" font-size="96" font-weight="700" text-anchor="middle" fill="#58a6ff">${n === "Other" ? "+" : esc(n.slice(0, 2))}</text>`;
@@ -69,13 +69,13 @@ save("line", '<svg xmlns="http://www.w3.org/2000/svg" width="788" height="3" vie
 const h = (n, alt) => `<h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/h-${n}-light.svg"><img src="assets/h-${n}-dark.svg" width="100%" alt="${alt}"></picture></h3>`;
 const img = (n, alt) => n === "banner" ? `<p align="center"><img src="assets/banner.svg" width="100%" alt="${alt}"></p>` : `<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/${n}-light.svg"><img src="assets/${n}-dark.svg" width="100%" alt="${alt}"></picture></p>`;
 const snake = "https://raw.githubusercontent.com/ItsBluey/ItsBluey/output/snake.svg";
-let md = [img("banner", "Bluey"), img("about", ABOUT.join(" ") + " " + MAKE.map(m => m[0] + ": " + m[1].join(" ")).join(". ")),
+let md = [img("banner", "Bluey"), img("intro", ABOUT.join(" ") + " " + MAKE.map(m => m[0] + ": " + m[1].join(" ")).join(". ")),
   img("line", ""), h("stats", "My numbers"), img("stats", NUMS.map(n => n[0] + " " + n[1]).join(", ") + ". Languages: " + LANGS.map(l => l.join(" ") + "%").join(", ")),
-  img("line", ""), h("contrib", "Contributions"), `<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="${snake.replace(".svg", "-light.svg")}"><img src="${snake}" width="100%" alt="A snake eating the squares of my contribution graph"></picture></p>`,
+  img("line", ""), h("contrib", "Contributions"), `<p align="center"><a href="https://github.com/ItsBluey?tab=repositories&amp;type=private"><picture><source media="(prefers-color-scheme: light)" srcset="${snake.replace(".svg", "-light.svg")}"><img src="${snake}" width="100%" alt="A snake eating the squares of my contribution graph"></picture></a></p>`,
   img("line", ""), `<p align="center">With 💙 from New Zealand</p>`].join("\n\n") + "\n";
 // GitHub opens a picture when it is clicked, unless it is inside a link. This link goes nowhere, so a click stays on the page.
-// To link a part to a project later, give that part its own <a href="..."> instead.
-md = md.replace(/<picture>.*?<\/picture>|<img src="assets\/banner\.svg"[^>]*>/g, m => `<a href="#bluey">${m}</a>`);
+// The snake has its own link: I see my private repos there, visitors see that nothing matches.
+md = md.replace(/(?<!private">)<picture>.*?<\/picture>|<img src="assets\/banner\.svg"[^>]*>/g, m => `<a href="#bluey">${m}</a>`);
 fs.writeFileSync("README.md", md);
 
 if (process.env.CI) process.exit(0); // the rest is only the preview on my PC
