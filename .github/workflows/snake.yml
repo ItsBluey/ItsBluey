@@ -1,0 +1,32 @@
+name: Snake
+on:
+  schedule:
+    - cron: "20 14 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=#5cc8ff&color_background=#0b1a2b&color_dots=#16293f,#134a78,#1f7fc4,#5cc8ff,#d6f3ff
+            dist/snake-light.svg?color_snake=#1f6feb&color_background=#ffffff&color_dots=#ebedf0,#a5d6ff,#58a6ff,#1f6feb,#1554c0
+      - name: Put the picture on the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sed -i -E '1s|<svg [^>]*>|<svg viewBox="0 -18 848 132" width="848" height="132" xmlns="http://www.w3.org/2000/svg">|; s|</style>|.u{display:none}</style>|' snake.svg snake-light.svg
+          perl -pi -e 's/(\d+)ms/int($1*1.8)."ms"/ge' snake.svg snake-light.svg
+          grep -q 'viewBox="0 -18' snake.svg && grep -q 'viewBox="0 -18' snake-light.svg
+          git init -q -b output
+          git add snake.svg snake-light.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update snake"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

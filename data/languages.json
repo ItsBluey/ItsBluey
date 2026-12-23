@@ -1,0 +1,33 @@
+{
+ "all": [
+  "Go",
+  "HTML",
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "Java",
+  "Kotlin"
+ ],
+ "percent": [
+  [
+   "Go",
+   64
+  ],
+  [
+   "HTML",
+   24
+  ],
+  [
+   "Python",
+   8
+  ],
+  [
+   "JavaScript",
+   3
+  ],
+  [
+   "TypeScript",
+   1
+  ]
+ ]
+}
